@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at_utc": "2026-11-10T09:55:06.396839+00:00",
+  "generated_at_utc": "2026-11-19T13:04:07.112371+00:00",
   "papers": [
     {
       "submission_number": 1,
@@ -209,6 +209,11 @@
       "pdf": "assets/papers/paper-54.pdf",
       "sha256": "8f83f79cce49d73997e8a04051439c6795376ab6cef4ee38924ce1215b1f64ed",
       "source": "screened"
+    },
+    {
+      "submission_number": 58,
+      "slug": "paper-58",
+      "pdf": null
     },
     {
       "submission_number": 59,
