@@ -86,24 +86,30 @@ def validate(papers):
                     raise ValueError(f'{slug}: invalid {video["type"]} video ID')
 
 
+POSTER_TIMES = {
+    'morning': '10:15–11:15',
+    'afternoon': '16:30–17:30',
+}
+
+
 def schedule(paper):
     presentation = paper['presentation']
     parts = []
     if presentation['type'] == 'oral':
         time = presentation['time']
-        when = ('<span class="schedule-tbd">time TBD</span>' if time == 'TBD'
+        when = ('<span class="schedule-tbd">start time TBD</span>' if time == 'TBD'
                 else f'<time datetime="2026-12-13T{time}:00+01:00">{time}</time> (Paris time)')
-        parts.append(f'Oral presentation · {when}')
+        parts.append(f'Oral presentation · 10-minute slot · {when}')
     session = presentation.get('session')
     if session == 'TBD':
         parts.append('Poster presentation · <span class="schedule-tbd">session and time TBD</span>')
     elif session == 'remote':
         parts.append('Remote poster')
     elif session:
-        poster = f'Poster session · {session.capitalize()}'
+        poster = f'Poster session · {session.capitalize()} {POSTER_TIMES[session]} CET'
         if presentation.get('board'):
             poster += f' · Board {presentation["board"]}'
-        parts.append(poster + ' <span class="schedule-tbd">(time TBD)</span>')
+        parts.append(poster)
     return '<br>'.join(parts)
 
 
@@ -219,7 +225,7 @@ def catalogue(papers, map_html=''):
       <p class="eyebrow">Workshop contributions · 13 December 2026</p>
       <h1>Accepted papers</h1>
       <p class="papers-lead">Explore the research presented at Representations for the Physical Sciences.</p>
-      <p class="paper-note">Oral presentation times are local to Paris (CET).</p>
+      <p class="paper-note">All times are local to Paris (CET).</p>
     </div></section>{map_html}<section class="shell papers-catalogue" aria-label="Accepted paper catalogue">{body}</section>'''
 
 
