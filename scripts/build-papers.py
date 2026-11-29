@@ -52,17 +52,21 @@ def validate(papers):
         if not isinstance(presentation, dict):
             raise ValueError(f'{slug}.presentation must be an object')
         kind = presentation.get('type')
-        if kind == 'poster':
-            if presentation.get('session') not in ('morning', 'afternoon', 'TBD'):
-                raise ValueError(f'{slug}: poster session must be morning, afternoon, or TBD')
-        elif kind == 'oral':
+        session = presentation.get('session')
+        board = presentation.get('board')
+        if kind == 'poster' or session is not None:
+            if session not in ('morning', 'afternoon', 'remote', 'TBD'):
+                raise ValueError(f'{slug}: invalid poster session')
+        if board is not None and (session not in ('morning', 'afternoon') or type(board) is not int or board < 1):
+            raise ValueError(f'{slug}: poster boards must be positive integers for in-person sessions')
+        if kind == 'oral':
             oral_time = presentation.get('time')
             if not isinstance(oral_time, str) or not (
                 oral_time == 'TBD'
                 or re.fullmatch(r'(?:[01][0-9]|2[0-3]):[0-5][0-9]', oral_time)
             ):
                 raise ValueError(f'{slug}: oral time must be HH:MM (Paris local time) or TBD')
-        else:
+        elif kind != 'poster':
             raise ValueError(f'{slug}: presentation type must be poster or oral')
         if paper.get('pdf'):
             media_url(paper['pdf'], f'{slug}.pdf')
@@ -84,14 +88,24 @@ def validate(papers):
 
 def schedule(paper):
     presentation = paper['presentation']
+    parts = []
     if presentation['type'] == 'oral':
         time = presentation['time']
-        if time == 'TBD':
-            return 'Oral presentation · <span class="schedule-tbd">time TBD</span>'
-        return f'Oral presentation · <time datetime="2026-12-13T{time}:00+01:00">{time}</time> (Paris time)'
-    if presentation['session'] == 'TBD':
-        return 'Poster presentation · <span class="schedule-tbd">session and time TBD</span>'
-    return f'Poster session · {presentation["session"].capitalize()} <span class="schedule-tbd">(time TBD)</span>'
+        when = ('<span class="schedule-tbd">time TBD</span>' if time == 'TBD'
+                else f'<time datetime="2026-12-13T{time}:00+01:00">{time}</time> (Paris time)')
+        parts.append(f'Oral presentation · {when}')
+    session = presentation.get('session')
+    if session == 'TBD':
+        parts.append('Poster presentation · <span class="schedule-tbd">session and time TBD</span>')
+    elif session == 'remote':
+        parts.append('Remote poster')
+    elif session:
+        poster = f'Poster session · {session.capitalize()}'
+        if presentation.get('board'):
+            poster += f' · Board {presentation["board"]}'
+        parts.append(poster + ' <span class="schedule-tbd">(time TBD)</span>')
+    return '<br>'.join(parts)
+
 
 
 def resolve(url, prefix):
@@ -205,7 +219,7 @@ def catalogue(papers, map_html=''):
       <p class="eyebrow">Workshop contributions · 13 December 2026</p>
       <h1>Accepted papers</h1>
       <p class="papers-lead">Explore the research presented at Representations for the Physical Sciences.</p>
-      <p class="paper-note">Oral presentation times are local to Paris (CET). Poster session assignments and times will be announced.</p>
+      <p class="paper-note">Oral presentation times are local to Paris (CET).</p>
     </div></section>{map_html}<section class="shell papers-catalogue" aria-label="Accepted paper catalogue">{body}</section>'''
 
 
