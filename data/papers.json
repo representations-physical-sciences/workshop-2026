@@ -1174,8 +1174,7 @@
     "abstract": "Protein Language Models (PLMs) trained on sequence, as well as structure-aware variants that integrate structural information, have emerged as powerful tools to learn protein representations applicable to a wide range of downstream tasks. However, neither of these frameworks explicitly accounts for the electrostatic interactions that govern protein functions. We investigate whether a continuous electrostatic field can serve as a pretraining target to encode general protein representations. We present Electro-Prot, a 6.7 million-parameter encoder-decoder transformer model trained to predict Poisson-Boltzmann electrostatic potentials at arbitrary points around a protein. Coordinate queries cross-attend to atoms to predict the electrostatic potential as a continuous field. Electro-Prot attains $r=0.97$ (MAE = 0.81 kT/e) on a held-out test set. On downstream tasks, EP achieves the highest reported mean Protein-Protein Interaction AUROC among the evaluated standalone representations whereas, SaProt performs better on structural similarity and binding-site prediction, while the binding-affinity comparisons are mixed. PLMs remain stronger on GO, and protein family classification. Combining Electro-Prot and PLM embeddings improves results in structure similarity, protein-protein interface, Gene Ontology, and binding site detection, suggesting that Electro-Prot learns a complementary signal not captured in evolutionary statistics. Our results suggest that electrostatic pretraining provides a viable, parameter- and data- efficient signal for learning representations relevant to interaction-centric tasks.",
     "presentation": {
       "type": "poster",
-      "session": "afternoon",
-      "board": 603
+      "session": "remote"
     },
     "pdf": "assets/papers/paper-109.pdf",
     "video": null,
