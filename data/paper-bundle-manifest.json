@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at_utc": "2026-11-19T13:04:07.112371+00:00",
+  "generated_at_utc": "2026-12-02T07:50:31.198293+00:00",
   "papers": [
     {
       "submission_number": 1,
@@ -88,8 +88,8 @@
       "submission_number": 26,
       "slug": "paper-26",
       "pdf": "assets/papers/paper-26.pdf",
-      "sha256": "9b48630c095d59bcf73fc141aa4abd9c9c8eb9baa1e9c80f0601a4da97b1fe81",
-      "source": "screened"
+      "sha256": "04c5186f9d0238487e12a9983f595a2bdd5bbc1cfd2b3871f1306b42aadb3bca",
+      "source": "replacement"
     },
     {
       "submission_number": 27,
