@@ -234,7 +234,7 @@
     "abstract": "Satellite altimeters observe river water levels globally, but their measurements are irregular and extremely sparse in space and time. We introduce a dataset for reconstructing daily water surface elevation (WSE) on 19,172 reaches of the Amazon river network from heterogeneous satellite measurements. Fewer than 1% of reaches are observed per day, causing a dense reach--time representation to consist mostly of missing values. We instead tokenize only observed measurements and requested predictions, sample connected river subgraphs, and process the resulting sequence with a bidirectional selective state space model and topology-aware positional encodings. Masked reconstruction provides self-supervision across both locations and times, and node-independent metadata encodings permit transfer to reaches absent from training. Against held-out in situ gauges, this sparse representation outperforms graph-imputation baselines and a state-of-the-art domain-specific method. These results indicate that, under extreme sparsity, physical topology can be more useful for choosing and encoding tokens than as a message-passing graph.",
     "presentation": {
       "type": "oral",
-      "time": "TBD",
+      "time": "12:00",
       "session": "afternoon",
       "board": 582
     },
@@ -292,7 +292,7 @@
     "abstract": "Spectral coordinates are continuous, but many foundation-model pipelines require discrete vocabularies. We introduce \\textbf{multiscale residual tokenization (MRT)}, which represents each coordinate by level-specific coarse-to-fine residual digits. On frozen NMR Sim$\\rightarrow$Exp retrieval, MRT improves $^{13}$C Top-1 from $0.1363$ to \\textbf{$0.2006$}, compared with $0.1071$ for fixed-width quantization, and improves $^1$H Top-1 from $0.0141$ to \\textbf{$0.0281$}. We use controlled coordinate jitter to identify the perturbation scale at which this representation pays off. MRT reduces degradation relative to adaptive quantization, but the absolute comparison depends on perturbation scale: at the smallest tested jitter, post-perturbation kNN is tied on $^1$H and IR and lower on $^{13}$C; by jitter comparable to the finest residual scale, MRT overtakes adaptive on both NMR coordinates and marginally on IR. Using normalized jitter $\\rho=\\sigma/\\Delta_{\\mathrm{fine}}$, at $\\rho=1.50$ on $^1$H, $\\rho=1.00$ on $^{13}$C, and $\\rho=1.00$ on IR, MRT is ahead by $0.0243$, $0.0202$, and $0.0032$ kNN Tanimoto, respectively. Paired bootstrap intervals on the jitter degradation difference exclude zero at every tested NMR and IR jitter level. A packed-token ablation removes most of this advantage, supporting the role of explicit level-wise geometry. These results identify a tradeoff between clean semantic geometry and stability in spectral tokenization.",
     "presentation": {
       "type": "oral",
-      "time": "TBD",
+      "time": "15:35",
       "session": "afternoon",
       "board": 583
     },
@@ -316,7 +316,7 @@
     "abstract": "Machine learning (ML) emulators provide a fast and cost-effective method to simulate climate change scenarios after being trained on Earth System Models projections. However, the black-box nature of those data-driven approaches limit the usability and trustworthiness of their outputs and in particular their use as causal attribution tools. Here, we develop a hierarchical causal representation learning framework applied to sea surface temperature fields from a state-of-the-art global climate model. As a key advance over previous work, our framework explicitly models both atmospheric dynamical interactions arising from internal climate variability and forced responses due to changes in atmospheric greenhouse gas and aerosol concentrations. When trained on future climate change scenarios, our method accurately predicts the long-term global mean and regional temperature evolution and shows physically realistic responses to perturbations in greenhouse gas and aerosol concentrations when evaluated on unseen scenarios. Our results underline the potential of causal representation learning frameworks for advancing climate model emulation.",
     "presentation": {
       "type": "oral",
-      "time": "TBD",
+      "time": "12:10",
       "session": "afternoon",
       "board": 584
     },
@@ -416,7 +416,7 @@
     "abstract": "Simulation-based inference is limited by model misspecification: neural summaries trained on one simulator degrade on data from another, or from a real instrument. We study this in 21cm cosmology, where the brightness-temperature field from the Epoch of Reionization is targeted by the Square Kilometre Array (SKA). We pretrain a Vision Transformer once with a self-supervised Joint Embedding Predictive Architecture (JEPA) objective, label-free, on cheap semi-numerical simulations, freeze it, and transfer to a physically distinct hydrodynamical radiative-transfer simulator with a disjoint parameter set, under realistic instrumental noise. The frozen encoder, shown neither the target simulator, its parameters, nor any noise, matches or exceeds a supervised network retrained directly on the noisy target, and retains calibrated posteriors. A controlled ablation holding architecture and pretraining data fixed shows that the self-supervised objective, not data scale, is what enables this robustness.",
     "presentation": {
       "type": "oral",
-      "time": "TBD",
+      "time": "09:30",
       "session": "morning",
       "board": 582
     },
@@ -480,7 +480,7 @@
     "abstract": "Inertial confinement fusion (ICF) experiments are expensive and sparse, while the simulations used to model them often exhibit discrepancies with experimental observations. Moreover, experiments provide only partial and noisy measurements across a heterogeneous suite of diagnostics, making adaptation of simulation-trained models challenging. We address this problem by fine-tuning a multi-modal generative diffusion model, pretrained on ICF simulations, using data from 48 National Ignition Facility (NIF) experiments. Our framework combines (1) imputation of missing experimental modalities, (2) simulation replay to maintain supervision over unobserved quantities, and (3) a round-trip objective that encourages self-consistency across inference directions. We demonstrate improved prediction of scalar quantities and neutron images on held-out experiments, as well as enhanced consistency under round-trip inference tests. Our method provides a general framework for adapting simulation-trained generative surrogates to sparse, heterogeneous experimental observations.",
     "presentation": {
       "type": "oral",
-      "time": "TBD",
+      "time": "09:40",
       "session": "morning",
       "board": 583
     },
@@ -661,7 +661,7 @@
     "abstract": "Reliable evaluation of machine learning models in quantum chemistry can require a large number of expensive reference calculations. This challenge is particularly acute when molecular configurations are generated sequentially: each new configuration requires an immediate decision on whether to perform the quantum-mechanical evaluation, which can be orders of magnitude more expensive than generating the configuration itself. While active learning methods address this computational bottleneck during model training, existing active testing methods largely assume access to a pool of unlabelled samples and are therefore not directly suited to sequentially generated configurations. We introduce \\emph{Online Active Testing} (OAT) for estimating model risk when data arrive sequentially, and reference calculations are available only under a limited budget. OAT combines an unbiased importance-weighted estimator with a lightweight surrogate that guides evaluation decisions online. We derive the variance-optimal sampling rule and evaluate OAT on a molecular simulation task involving expensive quantum-chemistry calculations. On this task, OAT achieves the same estimation accuracy as uniform sampling using only $\\sim$30\\% of the reference calculations, compared with $\\sim$23\\% for an oracle strategy with access to the true loss. These results demonstrate that OAT can substantially reduce the computational cost of reliable model evaluation.",
     "presentation": {
       "type": "oral",
-      "time": "TBD",
+      "time": "15:15",
       "session": "afternoon",
       "board": 585
     },
@@ -698,7 +698,7 @@
     "abstract": "Equivariant networks are commonly trained with Adam, yet recent work reports that matrix structured optimizers such as Muon can perform better, with the reasons for these gains only partly understood. We identify one source of this difference inside equivariant layers. An equivariant layer learns one channel mixing matrix $W_l$ per degree $l$, which we call an irrep block, and shares it across the $2l+1$ components, giving the expanded map $W_l \\otimes I_{2l+1}$. This sharing sums gradient contributions across components and can produce different update scales under SGD. Adam's entrywise normalization reduces sensitivity to gradient scale, but neither optimizer directly controls the effective step size of each block. A single learning rate can therefore produce different effective step sizes across blocks. Muon instead controls the effective step size by approximately equalizing the singular values of each momentum matrix. We normalize each irrep block update by a single scalar, preserving its singular value ratios while letting the learning rate control its size. We implement this with spectral normalization or a simpler root-mean-square normalization. We evaluate spectral normalization in a controlled $\\mathrm{SO}(3)$-equivariant model with a matched non-equivariant model. In this setting, the step size mismatch grows with width in the equivariant model but not in the non-equivariant model. We evaluate both variants across molecular force prediction on the rMD17 and MD22 datasets, QM9 molecular property prediction, and charged particle dynamics. Across these applications, block normalization generally improves Adam and closes part of its gap to Muon. These results highlight an overlooked interaction between equivariant architectures and their optimizers. Studying and designing the two together may help explain and address training difficulties often attributed to equivariance itself.",
     "presentation": {
       "type": "oral",
-      "time": "TBD",
+      "time": "15:25",
       "session": "afternoon",
       "board": 586
     },
@@ -718,7 +718,7 @@
     "abstract": "Multi-fidelity training is an increasingly important form of transfer learning in atomistic machine learning, where models pretrained on abundant low-fidelity calculations are adapted using scarce high-fidelity labels.\n    Although uncertainty quantification is critical for deploying these models beyond their training distribution, it remains unclear how predictive uncertainty and its decomposition change during transfer across fidelity levels. Here we extend the MACE architecture with mean–variance outputs and use deep ensembles to study aleatoric and epistemic uncertainty across single-fidelity training and low-to-high fidelity fine-tuning under system-level distribution shift.\n    Our results show that the transfer through high-fidelity fine-tuning not only improves accuracy but also produces more stable and reliable uncertainty estimates. Furthermore, it changes the role of uncertainty decomposition and particularly which components are informative for generalization. Aleatoric uncertainty often loses calibration and ranking power under changes in fidelity and distribution shift, whereas epistemic uncertainty becomes a more reliable indicator of errors in unseen systems. These findings show that the behavior and quality of uncertainty estimates in atomistic models are not fixed properties of the model architecture, but depend on the training pathway.",
     "presentation": {
       "type": "oral",
-      "time": "TBD",
+      "time": "09:50",
       "session": "morning",
       "board": 584
     },
@@ -836,7 +836,7 @@
     "abstract": "Extraordinary materials have properties beyond the range of typical training datasets, so discovering them requires predictors that can extrapolate past the labels they were trained on. Here, we test whether the representations learned by machine learning interatomic potentials (MLIPs) support this out-of-support (OOS) prediction. On seven crystal properties, we hold out the largest 5% of labels and compare a pretrained MLIP, probed or finetuned, against training from scratch and against two classical descriptors under the same predictor. Physics-based descriptors are the conventional choice for extrapolation and led earlier tests, yet we find that MLIP embeddings lead on OOS error on every task. Probed, they correctly identify a median 55% of the held-out materials, against 8% from scratch and 23% for the better descriptor, and their error falls faster with data. Finetuning aligns the property along the first principal component of the embeddings, and the pretraining prior extends that axis only a finite distance past the training range: within it the held-out materials stay ordered, beyond it they scatter into the training mass.",
     "presentation": {
       "type": "oral",
-      "time": "TBD",
+      "time": "10:00",
       "session": "morning",
       "board": 585
     },
@@ -1346,7 +1346,7 @@
     "abstract": "Gyrokinetic simulations model the plasma turbulence governing heat transport in magnetically confined fusion devices. These 5D simulations are computationally expensive and produce massive data volumes, with a single snapshot requiring tens of gigabytes of storage. This makes directly storing intermediate timesteps impractical and motivates the use of (lossy) compression. Recent neural compression approaches achieve favorable rate–distortion trade-offs by augmenting conventional $L_2$ reconstruction objectives with physics-informed losses that preserve derived quantities such as the electrostatic potential and heat flux. However, neural network based representations can be difficult to optimize and refine when additional constraints are imposed. We introduce GyroSplat, a compression method for gyrokinetic fields inspired by Gaussian splatting. GyroSplat represents each plasma field as a weighted sum of independent Gaussian–Gabor atoms, yielding a representation that is linear in its coefficients. This linearity enables a staged optimization strategy in which atoms are first fitted to minimize reconstruction error, then refined against the potential, and subsequently new atoms are added to correct the transport. Moreover, relevant derived quantities admit closed-form expressions in terms of the atom coefficients, enabling efficient refinement via a Gauss–Newton procedure. Experiments on gyrokinetic simulation data show that GyroSplat achieves improved trade-offs at matched storage over established compression baselines on derived physical quantities while remaining competitive on field reconstruction, and improving over state-of-the-art physics-informed compressors. These results demonstrate Gaussian splatting as an effective and flexible approach to high-fidelity compression of scientific simulation data.",
     "presentation": {
       "type": "oral",
-      "time": "TBD",
+      "time": "12:20",
       "session": "afternoon",
       "board": 587
     },
