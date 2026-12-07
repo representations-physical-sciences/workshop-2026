@@ -561,8 +561,8 @@
     "abstract": "Physics surrogates accelerate engineering analysis, but Transolver-based models repeatedly route between full-resolution meshes and latent tokens in every Physics-Attention block, incurring substantial cost. We adopt single-pass latent projection within the Transolver backbone and obtain LTS, a Lightweight Transolver Surrogate that constructs physics-aware latent tokens once, processes them persistently through all intermediate blocks, reconstructs node features only at the output, and applies lightweight component and global adaptation after decoding. On DropTest, a fixed-topology industrial phone-drop benchmark, LTS reduces train-step latency by 84.6%, peak allocated training memory by 82.5%, and inference latency across all 99 independently queried target states by 86.9% relative to a depth-matched Transolver. It also lowers stress relative $\\mathrm{L}_2$ error from 3.54% to 2.85%, while displacement relative $\\mathrm{L}_2$ error increases from 0.47% to 0.64%. Routing-frequency experiments show that accuracy gains from re-routing are non-monotonic, whereas computational cost increases substantially. These results characterize the accuracy--efficiency trade-off of persistent latent processing in transient impact simulation.",
     "presentation": {
       "type": "poster",
-      "session": "afternoon",
-      "board": 593
+      "session": "morning",
+      "board": 611
     },
     "pdf": "assets/papers/paper-52.pdf",
     "video": null,
@@ -1137,8 +1137,7 @@
     "abstract": "Structure-based models of protein–ligand binding affinity have long been benchmarked by training on PDBbind and testing on CASF-2016, a train/test split in which nearly half of the test complexes have close analogs in the training data. Many recent models developed on splits that remove these analogs rely on pretrained embeddings. We ask what additional inductive biases should be built into an equivariant message passing network (MPNN) trained from scratch, and focus on how the network can use the unbound state of a complex. In a basic equivariant MPNN, adding the unbound state as a second pooled input does not improve accuracy. Because the two states contain the same atoms, their embeddings can instead be combined at each atom, at each intermolecular edge and over the pocket, through operations we refer to as paired readouts. The resulting model, PEAR, is to our knowledge the most accurate model on CASF-2016 when trained on CleanSplit, including models with pretrained embeddings. Furthermore, a variant of PEAR, PEAR_LBA, matches the best reported accuracy on ATOM3D LBA at 30% sequence identity. On seven held-out pocket clusters, a residue-scale variant, PEAR_residue, has the highest average correlation of any single model after finetuning on 25 complexes of each target. When developing PEAR, we were additionally inspired by the fact that binding affinity is an ensemble average over configurations, so that a model should not lean too heavily on the exact coordinates of its input structure. We find that PEAR is the most accurate atom-scale model under coordinate noise perturbation, and that PEAR_residue degrades about half as much under the same perturbation.",
     "presentation": {
       "type": "poster",
-      "session": "afternoon",
-      "board": 602
+      "session": "remote"
     },
     "pdf": "assets/papers/paper-105.pdf",
     "video": null,
