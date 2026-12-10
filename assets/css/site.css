@@ -349,8 +349,10 @@ html[data-theme="dark"] .sponsor-logo-dark { display: block; }
 .schedule-oral-authors { color: var(--ink-soft); font-size: 12px; }
 .schedule-emoji { margin-right: 10px; font-size: 0.9em; }
 .schedule-award { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 12px 0 0; color: var(--ink-soft); font-size: 13px; }
+.schedule-award-logos { display: inline-flex; align-items: center; gap: 12px; }
 .schedule-award-logo { display: inline-flex; align-items: center; }
 .schedule-award-logo img { width: auto; height: 20px; }
+.schedule-award-logo--neural-concept img { height: 30px; }
 .schedule-award-logo .sponsor-logo-dark { display: none; }
 html[data-theme="dark"] .schedule-award-logo .sponsor-logo-light { display: none; }
 html[data-theme="dark"] .schedule-award-logo .sponsor-logo-dark { display: block; }
